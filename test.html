@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Calculadora</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .result {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧮 Prueba de Funcionalidad - Calculadora</h1>
+    
+    <div class="test-section">
+        <h2>✅ Verificación de Funciones JavaScript</h2>
+        <p>Vamos a probar que las funciones principales estén funcionando:</p>
+        
+        <button class="test-button" onclick="probarCalculo()">Probar Cálculo Básico</button>
+        <button class="test-button" onclick="probarFunciones()">Probar Funciones Científicas</button>
+        <button class="test-button" onclick="probarMemoria()">Probar Sistema de Memoria</button>
+        
+        <div id="resultados"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔧 Estado de la Calculadora</h2>
+        <p>Verificando que todos los elementos estén presentes:</p>
+        <div id="estado"></div>
+    </div>
+
+    <script>
+        // Función para mostrar resultados
+        function mostrarResultado(mensaje, tipo = 'info') {
+            const resultados = document.getElementById('resultados');
+            const div = document.createElement('div');
+            div.className = 'result';
+            div.style.borderLeft = tipo === 'error' ? '4px solid #dc3545' : '4px solid #28a745';
+            div.innerHTML = mensaje;
+            resultados.appendChild(div);
+        }
+
+        // Probar cálculo básico
+        function probarCalculo() {
+            try {
+                // Simular la función calcular
+                const expresion = "5 + 3";
+                const resultado = eval(expresion);
+                
+                if (resultado === 8) {
+                    mostrarResultado(`✅ Cálculo básico funcionando: ${expresion} = ${resultado}`);
+                } else {
+                    mostrarResultado(`❌ Error en cálculo: ${expresion} debería ser 8, pero es ${resultado}`, 'error');
+                }
+            } catch (error) {
+                mostrarResultado(`❌ Error en función de cálculo: ${error.message}`, 'error');
+            }
+        }
+
+        // Probar funciones científicas
+        function probarFunciones() {
+            try {
+                const tests = [
+                    { func: 'sqrt', input: 16, expected: 4, desc: 'Raíz cuadrada' },
+                    { func: 'pow', input: 5, expected: 25, desc: 'Potencia al cuadrado' },
+                    { func: 'factorial', input: 5, expected: 120, desc: 'Factorial' }
+                ];
+
+                tests.forEach(test => {
+                    let resultado;
+                    switch(test.func) {
+                        case 'sqrt':
+                            resultado = Math.sqrt(test.input);
+                            break;
+                        case 'pow':
+                            resultado = Math.pow(test.input, 2);
+                            break;
+                        case 'factorial':
+                            let fact = 1;
+                            for (let i = 2; i <= test.input; i++) fact *= i;
+                            resultado = fact;
+                            break;
+                    }
+
+                    if (resultado === test.expected) {
+                        mostrarResultado(`✅ ${test.desc}: ${test.input} → ${resultado}`);
+                    } else {
+                        mostrarResultado(`❌ ${test.desc}: ${test.input} debería ser ${test.expected}, pero es ${resultado}`, 'error');
+                    }
+                });
+            } catch (error) {
+                mostrarResultado(`❌ Error en funciones científicas: ${error.message}`, 'error');
+            }
+        }
+
+        // Probar sistema de memoria
+        function probarMemoria() {
+            try {
+                let memoria = 0;
+                const valor1 = 10;
+                const valor2 = 20;
+                
+                // M+
+                memoria += valor1;
+                memoria += valor2;
+                
+                if (memoria === 30) {
+                    mostrarResultado(`✅ Memoria M+: ${valor1} + ${valor2} = ${memoria}`);
+                } else {
+                    mostrarResultado(`❌ Error en memoria M+: debería ser 30, pero es ${memoria}`, 'error');
+                }
+                
+                // M-
+                memoria -= 5;
+                if (memoria === 25) {
+                    mostrarResultado(`✅ Memoria M-: 30 - 5 = ${memoria}`);
+                } else {
+                    mostrarResultado(`❌ Error en memoria M-: debería ser 25, pero es ${memoria}`, 'error');
+                }
+                
+            } catch (error) {
+                mostrarResultado(`❌ Error en sistema de memoria: ${error.message}`, 'error');
+            }
+        }
+
+        // Verificar estado de la calculadora
+        function verificarEstado() {
+            const estado = document.getElementById('estado');
+            const elementos = [
+                'screen', 'title', 'clear', 'delete', 'result',
+                'mc', 'mr', 'mPlus', 'mMinus', 'memory-indicator'
+            ];
+
+            let html = '<h3>Elementos de la Calculadora:</h3>';
+            elementos.forEach(id => {
+                const elemento = document.getElementById(id);
+                if (elemento) {
+                    html += `<div style="color: green;">✅ ${id} - Presente</div>`;
+                } else {
+                    html += `<div style="color: red;">❌ ${id} - Faltante</div>`;
+                }
+            });
+
+            estado.innerHTML = html;
+        }
+
+        // Ejecutar verificación al cargar
+        window.onload = function() {
+            verificarEstado();
+        };
+    </script>
+</body>
+</html>

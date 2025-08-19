@@ -1,109 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora</title>
+    <title>Calculadora Web</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="shortcut icon" href="img/calculadora.png" type="image/x-icon">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <div class="calculadora">
+    <div class="calculadora" id="calculadora">
+        <!-- Pantalla principal -->
         <div class="screen">
-            <h4 id="title"></h4>
-            <h1 id="screen"></h1>
-        </div>
-        <div class="btns">
-            <div class="numeros">
-
-                    <button id="clear">AC</button>
-                    <button id="delete">BO</button>
-                    <button onclick="digitos('/')" class="operadore_btn">/</button>
-
-
-                    <button id="siete" onclick="digitos(7)">7</button>
-                    <button id="ocho" onclick="digitos(8)">8</button>
-                    <button id="nueve " onclick="digitos(9)">9</button>
-                
-                    <button id="cuatro" onclick="digitos(4)">4</button>
-                    <button id="cinco" onclick="digitos(5)">5</button>
-                    <button id="seis" onclick="digitos(6)">6</button>
-                
-                    <button id="uno" onclick="digitos(1)">1</button>
-                    <button id="dos" onclick="digitos(2)">2</button>
-                    <button id="tres" onclick="digitos(3)">3</button>
-
-
-                    <button class="cero" onclick="digitos(0)">0</button>
-                    <button id="punto" onclick="digitos('.')">.</button>
-
-            </div>
-
-            <div class="operadores">
-                <button onclick="digitos('*')" class="operadore_btn">*</button>
-                <button onclick="digitos('-')" class="operadore_btn">-</button>
-                <button onclick="digitos('+')" class="operadore_btn suma">+</button>
-                <button class="igual" id="result"> = </button>
-            </div>
-           
+            <h1 id="screen">0</h1>
         </div>
 
+        <!-- Header con controles -->
+        <div class="header">
+            <!-- Tabs de navegación -->
+            <div class="tabs">
+                <button class="tab active" id="tabPrincipal">ppal</button>
+                <button class="tab" id="tabABC">abc</button>
+                <button class="tab" id="tabFunciones">fnc</button>
+            </div>
 
-        <script>
+            <!-- Controles de modo -->
+            <div class="mode-controls">
+                <button class="mode-btn" id="btnRAD">RAD</button>
+                <button class="mode-btn active" id="btnGRAD">GRAD</button>
+            </div>
 
-    let salida = document.getElementById("screen");
-    let sub_salida = document.getElementById("title");
-    let cambios = true;
+            <!-- Controles de utilidad -->
+            <div class="utility-controls">
+                <button class="utility-btn" id="btnUndo" title="Deshacer">
+                    <i class="fas fa-undo"></i>
+                </button>
+                <button class="utility-btn" id="btnRedo" title="Rehacer">
+                    <i class="fas fa-redo"></i>
+                </button>
+                <button class="utility-btn" id="btnClearAll" title="Borrar todo">borrar todo</button>
+                <button class="utility-btn" id="btnSettings" title="Configuración">
+                    <i class="fas fa-wrench"></i>
+                </button>
+            </div>
+        </div>
 
+        <!-- Contenedor principal de botones -->
+        <div class="buttons-container">
+            <!-- Panel izquierdo - Funciones científicas -->
+            <div class="scientific-functions">
+                <button onclick="funciones('pow')" class="func-btn" title="Potencia al cuadrado">a²</button>
+                <button onclick="funciones('power')" class="func-btn" title="Potencia">aᵇ</button>
+                <button onclick="funciones('abs')" class="func-btn" title="Valor absoluto">|a|</button>
+                
+                <button onclick="funciones('sqrt')" class="func-btn" title="Raíz cuadrada">√</button>
+                <button onclick="funciones('nthroot')" class="func-btn" title="Raíz n-ésima">ⁿ√</button>
+                <button onclick="funciones('pi')" class="func-btn" title="Pi">π</button>
+                
+                <button onclick="funciones('sin')" class="func-btn" title="Seno">sin</button>
+                <button onclick="funciones('cos')" class="func-btn" title="Coseno">cos</button>
+                <button onclick="funciones('tan')" class="func-btn" title="Tangente">tan</button>
+                
+                <button onclick="digitos('(')" class="func-btn" title="Paréntesis abierto">(</button>
+                <button onclick="digitos(')')" class="func-btn" title="Paréntesis cerrado">)</button>
+                <button onclick="digitos(',')" class="func-btn" title="Coma">,</button>
+            </div>
 
-    actualizarSalida();
-    function digitos(entrada) {
+            <!-- Panel central - Números -->
+            <div class="numbers-grid">
+                <button onclick="digitos(7)" class="numero-btn">7</button>
+                <button onclick="digitos(8)" class="numero-btn">8</button>
+                <button onclick="digitos(9)" class="numero-btn">9</button>
+                <button onclick="digitos(4)" class="numero-btn">4</button>
+                <button onclick="digitos(5)" class="numero-btn">5</button>
+                <button onclick="digitos(6)" class="numero-btn">6</button>
+                <button onclick="digitos(1)" class="numero-btn">1</button>
+                <button onclick="digitos(2)" class="numero-btn">2</button>
+                <button onclick="digitos(3)" class="numero-btn">3</button>
+                
+                <button onclick="digitos(0)" class="numero-btn cero">0</button>
+                <button onclick="digitos('.')" class="numero-btn">.</button>
+                <button onclick="funciones('ans')" class="numero-btn">ans</button>
+            </div>
 
-        if (salida.textContent == "0" || cambios) {
-            salida.textContent = "";
-            cambios = false;
-        }
+            <!-- Panel derecho - Operadores -->
+            <div class="operators-column">
+                <button onclick="digitos('/')" class="operador-btn">÷</button>
+                <button onclick="funciones('percent')" class="operador-btn">%</button>
+                <button onclick="funciones('fraction')" class="operador-btn">a/b</button>
+                
+                <button onclick="digitos('*')" class="operador-btn">×</button>
+                <button onclick="digitos('←')" class="operador-btn">←</button>
+                <button onclick="digitos('→')" class="operador-btn">→</button>
+                
+                <button onclick="digitos('-')" class="operador-btn">−</button>
+                <button class="operador-btn" style="visibility: hidden;"></button>
+                <button class="operador-btn" style="visibility: hidden;"></button>
+                
+                <button onclick="digitos('+')" class="operador-btn">+</button>
+                <button class="operador-btn" style="visibility: hidden;"></button>
+                <button class="operador-btn" style="visibility: hidden;"></button>
+                
+                <!-- Botones especiales en la parte inferior -->
+                <button id="delete" class="delete-btn" title="Borrar">⌫</button>
+                <button class="igual" id="result" onclick="calcular()" title="Igual">↵</button>
+            </div>
+        </div>
 
+        <!-- Botones de memoria -->
+        <div class="memory-controls">
+            <button id="mc" class="memory-btn" title="Memoria Limpiar">MC</button>
+            <button id="mr" class="memory-btn" title="Memoria Recuperar">MR</button>
+            <button id="mPlus" class="memory-btn" title="Memoria Sumar">M+</button>
+            <button id="mMinus" class="memory-btn" title="Memoria Restar">M-</button>
+            <span id="memory-indicator" class="memory-indicator">M</span>
+        </div>
 
-        salida.textContent += entrada;
+        <!-- Botones adicionales -->
+        <div class="additional-controls">
+            <button id="clear" class="clear-btn">AC</button>
+            <button id="historyBtn" class="control-btn" title="Historial">
+                <i class="fas fa-history"></i>
+            </button>
+            <button id="clearHistory" class="control-btn" title="Limpiar Historial">
+                <i class="fas fa-trash"></i>
+            </button>
+            <button id="copyResult" class="control-btn" title="Copiar Resultado">
+                <i class="fas fa-copy"></i>
+            </button>
+        </div>
 
-
-    }
-
-
-    document.getElementById("delete").addEventListener("click", function () {
-        // Clears the screen content
-        salida.textContent = salida.textContent.slice(0, -1);
-        actualizarSalida();
-
-    });
-
-
-    function actualizarSalida() {
-        if (!salida.textContent) {
-
-            salida.textContent = "0";
-        }
-    }
-
-
-    document.getElementById("result").addEventListener("click", function () {
-        // Clears the screen content
-        sub_salida.textContent = salida.textContent;
-        salida.textContent = eval(salida.textContent);
-
-
-
-    });
-
-
-    document.getElementById("clear").addEventListener("click", function () {
-        salida.textContent = "0";
-        sub_salida.textContent = "";
-    });
-        </script>
+        <!-- Panel de historial -->
+        <div class="history-panel" id="historyPanel">
+            <div class="history-header">
+                <h3>Historial de Operaciones</h3>
+                <button id="closeHistory" class="close-btn">×</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+        </div>
     </div>
-</body>
 
+    <script src="JS/main.js"></script>
+</body>
 </html>
